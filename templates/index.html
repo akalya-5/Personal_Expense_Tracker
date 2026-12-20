@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - Expense Tracker{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div>
+        <h1>Welcome to Personal Expense Tracker</h1>
+
+        <p>
+            Manage your daily expenses, track your spending,
+            monitor your budget and understand your financial habits.
+        </p>
+
+        <a href="{{ url_for('dashboard') }}" class="btn">
+            Get Started
+        </a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="card">
+        <h3>Track Expenses</h3>
+        <p>Record and manage your daily expenses easily.</p>
+    </div>
+
+    <div class="card">
+        <h3>Manage Budget</h3>
+        <p>Set a monthly budget and monitor your spending.</p>
+    </div>
+
+    <div class="card">
+        <h3>View Reports</h3>
+        <p>Understand your spending through expense reports.</p>
+    </div>
+</section>
+
+{% endblock %}

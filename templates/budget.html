@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Budget Management{% endblock %}
+
+{% block content %}
+
+<h1>Monthly Budget Management</h1>
+
+<div class="form-container">
+
+    <h2>Set Your Budget</h2>
+
+    <form method="POST">
+
+        <label>Select Month</label>
+        <input type="month" name="month"
+               value="{{ selected_month }}" required>
+
+        <label>Budget Amount (₹)</label>
+        <input type="number" name="amount"
+               min="0.01" step="0.01"
+               placeholder="Enter monthly budget"
+               required>
+
+        <button type="submit" class="btn">
+            Save Budget
+        </button>
+
+    </form>
+
+</div>
+
+<section class="stats">
+
+    <div class="card">
+        <h3>Selected Month Budget</h3>
+        <h2>₹{{ "%.2f"|format(budget) }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Amount Spent</h3>
+        <h2>₹{{ "%.2f"|format(spent) }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Remaining Amount</h3>
+        <h2>₹{{ "%.2f"|format(remaining) }}</h2>
+    </div>
+
+</section>
+
+{% if budget > 0 %}
+    {% if spent > budget %}
+        <p class="alert error">Your spending has exceeded the budget!</p>
+    {% else %}
+        <p class="alert success">You are within your budget.</p>
+    {% endif %}
+{% endif %}
+
+{% endblock %}
